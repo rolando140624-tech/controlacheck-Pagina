@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Controlacheck-RL: reloj checador desde el celular para tu negocio</title>
-<meta name="description" content="Tus empleados checan con QR y huella desde su celular. Tú ves retardos, faltas y horas extra en tiempo real. Implementación $599 MXN y $20 MXN por empleado al mes.">
-<meta property="og:title" content="Controlacheck-RL: reloj checador desde el celular">
-<meta property="og:description" content="Tu equipo checa con su celular. Tú lo ves todo en tiempo real. Implementación $599 MXN con tu primer mes incluido.">
-<meta property="og:image" content="portada.jpg">
+<title>Controlacheck-RL · Asistencia, nómina y talento para pymes | RL Smart Solutions</title>
+<meta name="description" content="Controla la asistencia desde el celular, calcula tu nómina y gestiona el talento de tu equipo en una sola plataforma. Para pymes, pequeños negocios y emprendedores en México. Consultoría en estrategia financiera de RL Smart Solutions.">
+<meta property="og:title" content="Controlacheck-RL · Asistencia, nómina y talento para tu negocio">
+<meta property="og:description" content="Checador desde el celular, nómina y gestión del talento en una sola plataforma. Para pymes, pequeños negocios y emprendedores.">
+<meta property="og:image" content="https://controlacheck-rl.com/portada-compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="800">
 <meta name="theme-color" content="#102a43">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='3' width='22' height='26' rx='5' fill='%23102a43'/%3E%3Crect x='11' y='2' width='10' height='5' rx='1.5' fill='%23167d8d'/%3E%3Cpath d='M11 17l4 4 7-8' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
@@ -239,6 +241,35 @@ dialog.info::backdrop { background: rgb(11 31 51 / .55); }
 .done .ok svg { width: 28px; height: 28px; }
 .done h3 { font-size: 22px; }
 .done p { color: var(--muted); }
+
+/* --- Módulos, tablas y consultoría --- */
+.section-sub{margin:8px 0 0;max-width:720px;color:var(--muted);font-size:17px}
+.mod-price{margin:10px 0 6px;font-weight:800;color:var(--primary-dark)}
+.grid.cols-2{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.checklist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:9px}
+.checklist li{display:flex;gap:10px;align-items:flex-start}
+.checklist svg{width:20px;height:20px;flex-shrink:0;color:var(--primary);margin-top:2px}
+.calc-mods{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:8px 16px}
+.calc-mods legend{font-weight:700;font-size:14px;padding:0 6px}
+.calc-mods label{display:flex;align-items:center;gap:6px;font-weight:600;min-height:32px}
+.calc-mods input{width:18px;height:18px;accent-color:var(--primary)}
+.mod-table-wrap{overflow-x:auto;margin-top:24px}
+.mod-table{width:100%;min-width:560px;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:16px}
+.mod-table caption{text-align:left;font-weight:800;color:var(--navy);padding:0 0 10px;font-size:18px}
+.mod-table th,.mod-table td{padding:12px 14px;border-top:1px solid var(--line);text-align:left}
+.mod-table thead th{background:var(--navy);color:#fff;border-top:0;font-size:14px}
+.mod-table tr.hl{background:var(--primary-soft)}
+.consult{background:var(--navy);color:#fff}
+.consult .kicker{color:#8fd3dc}
+.consult h2{color:#fff}
+.consult .lead-sm{color:#d6e2ee;font-size:18px;margin:12px 0 20px}
+.consult .fine{color:#a9bccf}
+.consult-grid{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));align-items:start}
+.consult .card{background:#183d5a;border-color:#2a4e6e;color:#d6e2ee}
+.consult .card h3{color:#fff}
+.consult .card p{color:#c3d3e3}
+.consult-grid .grid.cols-2{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.hero-img{display:block;width:100%;height:auto;max-width:620px;margin-inline:auto;filter:drop-shadow(0 24px 40px rgba(16,42,67,.18))}
 </style>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -254,8 +285,9 @@ dialog.info::backdrop { background: rgb(11 31 51 / .55); }
     </a>
     <nav class="nav" aria-label="Principal">
       <a href="#como-funciona">Cómo funciona</a>
-      <a href="#funciones">Funciones</a>
+      <a href="#modulos">Módulos</a>
       <a href="#precio">Precio</a>
+      <a href="#consultoria">Consultoría</a>
       <a href="#preguntas">Preguntas</a>
     </nav>
     <div class="header-actions">
@@ -273,8 +305,9 @@ dialog.info::backdrop { background: rgb(11 31 51 / .55); }
   <div class="mobile-menu" id="menu-movil">
     <nav aria-label="Principal (móvil)">
       <a class="link" href="#como-funciona">Cómo funciona</a>
-      <a class="link" href="#funciones">Funciones</a>
+      <a class="link" href="#modulos">Módulos</a>
       <a class="link" href="#precio">Precio</a>
+      <a class="link" href="#consultoria">Consultoría</a>
       <a class="link" href="#preguntas">Preguntas</a>
       <a class="link" href="https://app.controlacheck-rl.com/login">Iniciar sesión (clientes)</a>
       <button type="button" class="btn btn-secondary" data-open-info>Más información</button>
@@ -288,9 +321,9 @@ dialog.info::backdrop { background: rgb(11 31 51 / .55); }
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow">Reloj checador desde el celular</span>
-      <h1>Tu equipo checa con su celular. <span class="h1-accent">Tú lo ves todo en tiempo real.</span></h1>
-      <p class="lead">Sin relojes caros ni libretas. Tus empleados escanean el QR de su sucursal y confirman con su huella; tú ves entradas, retardos, faltas y horas extra al momento, con el reporte listo para tu nómina.</p>
+      <span class="eyebrow">Asistencia · Nómina · Talento</span>
+      <h1>Tu equipo checa con su celular. <span class="h1-accent">Tu nómina y tu talento, en el mismo lugar.</span></h1>
+      <p class="lead">Sin relojes caros ni libretas. Controla la asistencia desde el celular, calcula la nómina con esos mismos datos y gestiona el crecimiento de tu equipo. Para pymes, pequeños negocios y emprendedores.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary btn-lg" href="https://wa.me/524921321473?text=Hola%2C%20quiero%20comprar%20Controlacheck-RL." target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20z"/></svg>
@@ -298,14 +331,14 @@ dialog.info::backdrop { background: rgb(11 31 51 / .55); }
         </a>
         <button type="button" class="btn btn-secondary btn-lg" data-open-info>Más información</button>
       </div>
-      <p class="hero-note">Implementación de $599 MXN, pago único, con tu primer mes incluido. Después, $20 MXN por empleado al mes. <small>IVA no incluido.</small> <a href="#video">Ver el video de 38 segundos</a></p>
+      <p class="hero-note">Asistencia: implementación de $599 MXN con tu primer mes incluido y $20 MXN por empleado al mes. Nómina y Talento, módulos opcionales. <small>IVA no incluido.</small> <a href="#video">Ver el video de 38 segundos</a></p>
       <div class="trust" aria-label="Ventajas">
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Sin comprar aparatos</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Android y iPhone</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Instalación incluida</span>
       </div>
     </div>
-    <div class="hero-visual"><svg viewBox="0 0 520 360" class="hero-art" role="img" aria-label="Un empleado con uniforme escanea con su celular el código QR de su sucursal, confirma con la huella en su celular y queda registrada su entrada." style="font-family:var(--font-sans)"><circle cx="300" cy="190" r="170" fill="#ffffff" opacity="0.035"></circle><circle cx="300" cy="190" r="115" fill="#ffffff" opacity="0.035"></circle><g><rect x="24" y="34" width="174" height="240" rx="14" fill="#ffffff"></rect><circle cx="34" cy="44" r="3" fill="#dce5ed"></circle><circle cx="188" cy="44" r="3" fill="#dce5ed"></circle><circle cx="34" cy="264" r="3" fill="#dce5ed"></circle><circle cx="188" cy="264" r="3" fill="#dce5ed"></circle><g transform="translate(40 48) scale(1)"><rect x="0" y="2" width="16" height="19" rx="4" fill="#102a43"></rect><rect x="4" y="0" width="8" height="4.5" rx="1.5" fill="#167d8d"></rect><path d="M3.5 11.5l3 3 5.5-6.5" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></g><text x="61" y="64" font-size="13.5" font-weight="800" fill="#102a43">Controlacheck<tspan fill="#167d8d">-RL</tspan></text><rect x="61" y="70" width="117" height="2.5" rx="1.25" fill="#167d8d"></rect><g><rect x="52" y="86" width="37.800000000000004" height="37.800000000000004" rx="6.48" fill="#102a43"></rect><rect x="57.4" y="91.4" width="27" height="27" rx="4.32" fill="#ffffff"></rect><rect x="62.8" y="96.8" width="16.200000000000003" height="16.200000000000003" rx="2.7" fill="#102a43"></rect></g><g><rect x="127.60000000000001" y="86" width="37.800000000000004" height="37.800000000000004" rx="6.48" fill="#102a43"></rect><rect x="133" y="91.4" width="27" height="27" rx="4.32" fill="#ffffff"></rect><rect x="138.4" y="96.8" width="16.200000000000003" height="16.200000000000003" rx="2.7" fill="#102a43"></rect></g><g><rect x="52" y="161.60000000000002" width="37.800000000000004" height="37.800000000000004" rx="6.48" fill="#102a43"></rect><rect x="57.4" y="167.00000000000003" width="27" height="27" rx="4.32" fill="#ffffff"></rect><rect x="62.8" y="172.40000000000003" width="16.200000000000003" height="16.200000000000003" rx="2.7" fill="#102a43"></rect></g><rect x="101.1" y="86.5" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="106.5" y="86.5" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="111.9" y="86.5" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="122.7" y="86.5" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="90.30000000000001" y="91.9" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="101.1" y="91.9" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="90.30000000000001" y="97.3" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="95.7" y="97.3" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="101.1" y="97.3" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="111.9" y="97.3" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="122.7" y="97.3" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="95.7" y="102.7" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="101.1" y="102.7" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="106.5" y="102.7" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="95.7" y="108.1" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="106.5" y="108.1" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="111.9" y="108.1" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="117.30000000000001" y="108.1" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="90.30000000000001" y="113.5" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="111.9" y="113.5" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="101.1" y="118.9" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="52.5" y="124.30000000000001" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="63.3" y="124.30000000000001" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="68.7" y="124.30000000000001" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="79.5" y="124.30000000000001" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="84.9" y="124.30000000000001" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="101.1" y="124.30000000000001" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="106.5" y="124.30000000000001" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="128.10000000000002" y="124.30000000000001" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="138.9" y="124.30000000000001" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="144.3" y="124.30000000000001" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="155.10000000000002" y="124.30000000000001" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="160.5" y="124.30000000000001" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="52.5" y="129.7" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="68.7" y="129.7" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="74.1" y="129.7" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="79.5" y="129.7" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="106.5" y="129.7" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="111.9" y="129.7" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="122.7" y="129.7" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="133.5" y="129.7" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="155.10000000000002" y="129.7" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="68.7" y="135.1" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="95.7" y="135.1" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="101.1" y="135.1" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="117.30000000000001" y="135.1" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="122.7" y="135.1" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="128.10000000000002" y="135.1" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="138.9" y="135.1" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="144.3" y="135.1" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="149.7" y="135.1" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="63.3" y="140.5" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="68.7" y="140.5" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="74.1" y="140.5" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="84.9" y="140.5" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="95.7" y="140.5" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="101.1" y="140.5" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="122.7" y="140.5" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="128.10000000000002" y="140.5" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="138.9" y="140.5" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="144.3" y="140.5" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="149.7" y="140.5" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="160.5" y="140.5" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="52.5" y="145.9" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="79.5" y="145.9" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="84.9" y="145.9" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="95.7" y="145.9" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="106.5" y="145.9" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="111.9" y="145.9" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="128.10000000000002" y="145.9" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="133.5" y="145.9" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="52.5" y="151.3" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="68.7" y="151.3" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="74.1" y="151.3" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="90.30000000000001" y="151.3" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="95.7" y="151.3" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="101.1" y="151.3" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="111.9" y="151.3" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="128.10000000000002" y="151.3" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="133.5" y="151.3" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="144.3" y="151.3" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="52.5" y="156.7" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="57.9" y="156.7" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="63.3" y="156.7" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="68.7" y="156.7" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="74.1" y="156.7" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="84.9" y="156.7" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="95.7" y="156.7" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="133.5" y="156.7" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="138.9" y="156.7" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="144.3" y="156.7" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="155.10000000000002" y="156.7" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="160.5" y="156.7" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="106.5" y="162.10000000000002" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="128.10000000000002" y="162.10000000000002" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="133.5" y="162.10000000000002" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="138.9" y="162.10000000000002" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="149.7" y="162.10000000000002" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="155.10000000000002" y="162.10000000000002" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="160.5" y="162.10000000000002" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="90.30000000000001" y="167.5" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="101.1" y="167.5" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="106.5" y="167.5" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="122.7" y="167.5" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="128.10000000000002" y="167.5" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="144.3" y="167.5" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="160.5" y="167.5" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="111.9" y="172.9" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="117.30000000000001" y="172.9" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="128.10000000000002" y="172.9" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="133.5" y="172.9" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="138.9" y="172.9" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="144.3" y="172.9" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="149.7" y="172.9" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="155.10000000000002" y="172.9" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="160.5" y="172.9" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="90.30000000000001" y="178.3" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="128.10000000000002" y="178.3" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="149.7" y="178.3" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="155.10000000000002" y="178.3" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="95.7" y="183.7" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="101.1" y="183.7" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="122.7" y="183.7" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="133.5" y="183.7" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="138.9" y="183.7" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="160.5" y="183.7" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="90.30000000000001" y="189.10000000000002" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="95.7" y="189.10000000000002" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="106.5" y="189.10000000000002" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="111.9" y="189.10000000000002" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="138.9" y="189.10000000000002" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="144.3" y="189.10000000000002" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="160.5" y="189.10000000000002" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="95.7" y="194.5" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="101.1" y="194.5" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="111.9" y="194.5" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="117.30000000000001" y="194.5" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="122.7" y="194.5" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="128.10000000000002" y="194.5" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="133.5" y="194.5" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="138.9" y="194.5" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="144.3" y="194.5" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><rect x="155.10000000000002" y="194.5" width="4.4" height="4.4" rx="1" fill="#102a43"></rect><g class="cc-scan"><rect x="46" y="84" width="125.4" height="3" rx="1.5" fill="#167d8d"></rect><rect x="46" y="78" width="125.4" height="14" fill="#167d8d" opacity="0.12"></rect></g><path d="M24 214 H198 V260 a14 14 0 0 1 -14 14 H38 a14 14 0 0 1 -14 -14 Z" fill="#102a43"></path><text x="111" y="238" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">Escanea el código</text><text x="111" y="254" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">para registrar tu entrada</text></g><path d="M262 112 L 172 96 M262 112 L 172 196" stroke="#8fd3dc" stroke-width="2" stroke-dasharray="4 6" stroke-linecap="round" opacity="0.65"></path><g><path d="M352 360 C 350 286, 366 228, 412 210 C 438 200, 470 202, 496 214 C 512 222, 520 240, 520 260 V 360 Z" fill="#1f3b5c"></path><path d="M357 300 C 400 290, 470 286, 520 292 V 306 C 470 300, 402 304, 356 314 Z" fill="#c9d3dd" opacity="0.85"></path><path d="M424 168 h30 v38 c-10 6 -20 6 -30 0 Z" fill="#a5714d"></path><path d="M414 206 C 428 196, 452 196, 466 204 L 470 214 C 452 206, 430 206, 412 214 Z" fill="#17304c"></path><ellipse cx="440" cy="128" rx="36" ry="40" fill="#1f2328"></ellipse><path d="M405 120 C 402 146, 410 164, 426 172 L 432 150 Z" fill="#c08a63"></path><ellipse cx="420" cy="138" rx="7" ry="10" fill="#a5714d"></ellipse><path d="M402 112 C 404 76, 476 72, 478 112 C 456 104, 424 104, 402 112 Z" fill="#102a43"></path><path d="M406 110 C 390 110, 372 114, 362 120 C 378 124, 396 122, 410 116 Z" fill="#0b1f33"></path><circle cx="440" cy="80" r="3" fill="#0b1f33"></circle><path d="M398 232 C 372 250, 330 268, 304 268" fill="none" stroke="#1f3b5c" stroke-width="40" stroke-linecap="round"></path><ellipse cx="280" cy="252" rx="26" ry="30" fill="#c08a63"></ellipse></g><g transform="translate(220 92) rotate(-6)"><rect x="0" y="0" width="112" height="206" rx="18" fill="#0b1f33" stroke="#2a4a6b" stroke-width="2"></rect><rect x="6" y="7" width="100" height="192" rx="13" fill="#ffffff"></rect><rect x="40" y="12" width="32" height="7" rx="3.5" fill="#0b1f33"></rect><g transform="translate(16 27) scale(0.62)"><rect x="0" y="2" width="16" height="19" rx="4" fill="#102a43"></rect><rect x="4" y="0" width="8" height="4.5" rx="1.5" fill="#167d8d"></rect><path d="M3.5 11.5l3 3 5.5-6.5" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></g><text x="29" y="38" font-size="8.4" font-weight="800" fill="#102a43">Controlacheck<tspan fill="#167d8d">-RL</tspan></text><circle cx="56" cy="66" r="15" fill="#16845b"></circle><path d="M49 66.5l5 5 9-10" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><text x="56" y="96" font-size="10.5" font-weight="800" fill="#102a43" text-anchor="middle">Entrada registrada</text><text x="56" y="114" font-size="15" font-weight="800" fill="#102a43" text-anchor="middle">07:58 a. m.</text><text x="56" y="126" font-size="7" fill="#627487" text-anchor="middle">Lunes, 19 de octubre</text><rect x="14" y="133" width="84" height="1" fill="#dce5ed"></rect><path d="M20 141 c0-3 2.4-5 5-5 s5 2 5 5 c0 3.6-5 8-5 8 s-5-4.4-5-8z" fill="#167d8d"></path><circle cx="25" cy="141" r="1.6" fill="#ffffff"></circle><text x="35" y="144" font-size="8" font-weight="700" fill="#102a43">Sucursal Matriz</text><rect x="11" y="158" width="90" height="28" rx="14" fill="#e5f3ec"></rect><g fill="none" stroke="#16845b" stroke-width="1.5" stroke-linecap="round" transform="translate(16 163) scale(0.8)"><path d="M12 11c0 3-1 6-3 8"></path><path d="M8.5 7.5a4.5 4.5 0 0 1 8 2.8c0 2.4-.4 4.6-1.2 6.7"></path><path d="M5.6 9.2A7 7 0 0 1 19 10c0 2.2-.3 4.3-.8 6.3"></path><path d="M15.5 11c0 3.3-.8 6.3-2.3 9"></path><path d="M8.6 11.2c0 2-.5 3.9-1.4 5.6"></path></g><text x="37" y="175" font-size="7" font-weight="800" fill="#116847">Huella confirmada</text></g><g fill="#c08a63"><rect x="339" y="184" width="19" height="12" rx="6" transform="rotate(-6 339 184)"></rect><rect x="341" y="202" width="19" height="12" rx="6" transform="rotate(-6 341 202)"></rect><rect x="343" y="220" width="18" height="12" rx="6" transform="rotate(-6 343 220)"></rect><rect x="345" y="238" width="16" height="11" rx="5.5" transform="rotate(-6 345 238)"></rect></g><ellipse cx="232" cy="254" rx="8" ry="15" fill="#a5714d" transform="rotate(-6 232 254)"></ellipse><g transform="translate(246 318)"><rect width="178" height="32" rx="16" fill="#ffffff"></rect><circle cx="18" cy="16" r="5" fill="#16845b"></circle><text x="31" y="20.5" font-size="11.5" font-weight="700" fill="#102a43">Juan Pérez · Presente</text></g></svg></div>
+    <div class="hero-visual"><img class="hero-img" src="/portada-dispositivos.webp" width="699" height="574" alt="Controlacheck-RL en computadora y celular: panel con colaboradores, asistencia, retardos y productividad, y un registro exitoso con código QR." fetchpriority="high"></div>
   </div>
 </section>
 
@@ -340,6 +373,24 @@ dialog.info::backdrop { background: rgb(11 31 51 / .55); }
       <article class="card pain"><h3>La libreta o el Excel nadie los revisa</h3><p>Se firman horas de memoria y al final del mes nadie sabe quién llegó tarde.</p></article>
       <article class="card pain"><h3>Horas extra que nadie autorizó</h3><p>Se pagan tiempos que no se trabajaron o que no se aprobaron, y nadie lo nota a tiempo.</p></article>
       <article class="card pain"><h3>El cierre de nómina, a mano</h3><p>Cada quincena se capturan retardos, faltas e incidencias uno por uno.</p></article>
+      <article class="card pain"><h3>La nómina en Excel, con errores</h3><p>Fórmulas de ISR e IMSS que nadie revisa y que cambian cada año.</p></article>
+      <article class="card pain"><h3>Evaluaciones a ojo</h3><p>Aumentos y promociones sin datos, y expedientes incompletos en carpetas.</p></article>
+      <article class="card pain"><h3>Decisiones sin números</h3><p>No sabes cuánto te cuesta realmente tu equipo ni dónde se te va el dinero.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Módulos ==================== -->
+<section class="section alt" id="modulos" aria-labelledby="t-modulos">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Una plataforma, tres módulos</p>
+      <h2 id="t-modulos">Empieza con la asistencia y crece cuando lo necesites</h2>
+    </div>
+    <div class="grid cols-3">
+      <article class="card featured"><h3>Asistencia</h3><p>Checador desde el celular con QR y huella, home office y trabajo en campo, retardos, faltas, horas extra y reportes.</p><p class="mod-price">$20 MXN por empleado al mes</p><a href="#como-funciona">Ver cómo funciona →</a></article>
+      <article class="card"><h3>Nómina</h3><p>Prenómina con los datos de la asistencia, cálculo de ISR, IMSS e INFONAVIT, reportes ejecutivos y finiquitos.</p><p class="mod-price">+ $25 MXN por empleado al mes</p><a href="#nomina">Ver el módulo →</a></article>
+      <article class="card"><h3>Talento</h3><p>Organigrama, expedientes, evaluaciones de desempeño, competencias, capacitación, NOM-035 y reclutamiento.</p><p class="mod-price">+ $30 MXN por empleado al mes</p><a href="#talento">Ver el módulo →</a></article>
     </div>
   </div>
 </section>
@@ -381,12 +432,44 @@ dialog.info::backdrop { background: rgb(11 31 51 / .55); }
   </div>
 </section>
 
+<!-- ==================== Nómina ==================== -->
+<section class="section" id="nomina" aria-labelledby="t-nomina">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Módulo de Nómina</p>
+      <h2 id="t-nomina">Tu nómina sale de la asistencia, sin capturar dos veces</h2>
+    </div>
+    <div class="grid cols-2 mod-grid">
+      <div class="card"><h3>Del checador a la nómina</h3><ul class="checklist"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Prenómina por periodo: días trabajados, faltas, incapacidades, retardos, horas extra y comisiones</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Políticas de la empresa autorizadas por tu contador</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Cálculo de ISR con subsidio, cuotas IMSS e INFONAVIT, neto y costo patronal</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Parámetros fiscales del año verificados</span></li></ul></div>
+      <div class="card"><h3>Reportes para decidir</h3><ul class="checklist"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Reporte ejecutivo en PDF y Excel detallado</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Análisis por departamento: costo, carga patronal y horas extra</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Finiquito y liquidación con PDF para firma</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Periodos cerrados que ya no se modifican</span></li></ul></div>
+    </div>
+    <p class="fine" style="margin-top:14px">El módulo calcula la nómina; el timbrado del CFDI y la dispersión bancaria se hacen con el sistema y el banco de tu empresa.</p>
+  </div>
+</section>
+
+<!-- ==================== Talento ==================== -->
+<section class="section alt" id="talento" aria-labelledby="t-talento">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Módulo de Talento</p>
+      <h2 id="t-talento">Evalúa. Desarrolla. Decide.</h2>
+    </div>
+    <div class="grid cols-4">
+      <article class="card"><h3>Estructura</h3><ul class="checklist"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Organigrama automático</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Puestos con descripción e IA</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Expediente digital con documentos</span></li></ul></article>
+      <article class="card"><h3>Desempeño</h3><ul class="checklist"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Evaluaciones de 90° a 360°</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Evaluación gerencial</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Respuesta desde el celular por WhatsApp</span></li></ul></article>
+      <article class="card"><h3>Desarrollo</h3><ul class="checklist"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Competencias y brechas</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Capacitación con constancias</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Reclutamiento, carrera y sucesión</span></li></ul></article>
+      <article class="card"><h3>Cumplimiento e inteligencia</h3><ul class="checklist"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>NOM-035 con los cuestionarios oficiales</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Tablero de RH</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Asistente RL Talent AI</span></li></ul></article>
+    </div>
+  </div>
+</section>
+
 <!-- ==================== Para quién ==================== -->
 <section class="section alt" aria-labelledby="t-quien">
   <div class="wrap">
     <div class="section-head">
       <p class="kicker">Para quién</p>
       <h2 id="t-quien">Para cualquier negocio, desde un empleado</h2>
+      <p class="section-sub">Empieza solo con la asistencia y suma nómina y talento cuando tu equipo crezca.</p>
     </div>
     <div class="grid cols-4">
       <article class="card"><h3>Pequeños negocios</h3><p>Tienda, consultorio, restaurante o taller: sabes a qué hora llega cada quien sin estar ahí.</p></article>
@@ -403,10 +486,11 @@ dialog.info::backdrop { background: rgb(11 31 51 / .55); }
     <div class="section-head">
       <p class="kicker">Precio</p>
       <h2 id="t-precio">Un precio simple: pagas solo por los empleados que tienes</h2>
+      <p class="section-sub">Asistencia es la base; Nómina y Talento se suman cuando los necesites.</p>
     </div>
     <div class="pricing">
       <article class="price-card main">
-        <p class="label">Implementación</p>
+        <p class="label">Asistencia · Implementación</p>
         <p class="price">$599 <small>MXN, pago único</small></p>
         <p class="tax">IVA no incluido</p>
         <p style="font-weight:700;color:#f2cf6e">Incluye tu primer mes de uso</p>
@@ -418,7 +502,7 @@ dialog.info::backdrop { background: rgb(11 31 51 / .55); }
         <a class="btn btn-light btn-lg" href="https://wa.me/524921321473?text=Hola%2C%20quiero%20comprar%20Controlacheck-RL." target="_blank" rel="noopener">Comprar</a>
       </article>
       <article class="price-card">
-        <p class="label">Desde el segundo mes</p>
+        <p class="label">Asistencia · Desde el segundo mes</p>
         <p class="price">$20 <small>MXN por empleado al mes</small></p>
         <p class="tax">IVA no incluido</p>
         <p style="font-weight:700;color:var(--navy)">Todas las funciones incluidas</p>
@@ -427,17 +511,53 @@ dialog.info::backdrop { background: rgb(11 31 51 / .55); }
       </article>
       <article class="price-card" aria-labelledby="t-calc">
         <p class="label" id="t-calc">Calcula tu costo</p>
+        <fieldset class="calc-mods"><legend>Módulos</legend>
+          <label><input type="checkbox" checked disabled> Asistencia</label>
+          <label><input type="checkbox" id="mod-nom"> Nómina</label>
+          <label><input type="checkbox" id="mod-tal"> Talento</label>
+        </fieldset>
+        <div class="calc-row"><span>Implementación</span><strong class="tabular" data-calc="impl"></strong></div>
         <label class="calc-label" for="emp-range">Empleados <output id="emp-out" class="tabular" for="emp-range">10</output></label>
         <input id="emp-range" type="range" min="1" max="150" step="1" value="10">
         <div class="calc-row"><span>Mensualidad</span><strong class="tabular" data-calc="monthly"></strong></div>
         <div class="calc-row save"><span>Pago anual (-10%)</span><strong class="tabular" data-calc="annual"></strong><em>Ahorras <span data-calc="annualSave"></span> al año</em></div>
         <div class="calc-row"><span>Tu primer año, mes a mes</span><strong class="tabular" data-calc="firstYear"></strong></div>
         <div class="calc-row"><span>Tu primer año, pago anual</span><strong class="tabular" style="color:var(--primary-dark)" data-calc="firstYearAnnual"></strong></div>
-        <p class="fine">Primer año: $599 MXN de implementación (incluye el primer mes) más los 11 meses restantes. Pago anual: 12 mensualidades con 10% de descuento. IVA no incluido.</p>
+        <p class="fine">Primer año: implementación (incluye el primer mes) más los 11 meses restantes. Pago anual: 12 mensualidades con 10% de descuento. IVA no incluido.</p>
         <a class="btn btn-wa btn-lg" id="buy-calc" href="https://wa.me/524921321473?text=Hola%2C%20quiero%20comprar%20Controlacheck-RL." target="_blank" rel="noopener">Comprar para <span data-calc="n">10</span> empleados</a>
       </article>
     </div>
-    <p class="fine" style="margin-top:16px">Precios en pesos mexicanos. IVA no incluido.</p>
+    <div class="mod-table-wrap"><table class="mod-table">
+      <caption>Precios por módulo</caption>
+      <thead><tr><th scope="col">Módulo</th><th scope="col">Por empleado al mes</th><th scope="col">Mínimo mensual</th><th scope="col">Implementación</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Asistencia</th><td>$20</td><td>—</td><td>$599 (incluye el 1.er mes)</td></tr>
+        <tr><th scope="row">+ Nómina</th><td>+ $25</td><td>$250</td><td>+ $1,499</td></tr>
+        <tr><th scope="row">+ Talento</th><td>+ $30</td><td>$300</td><td>+ $1,499</td></tr>
+        <tr class="hl"><th scope="row">Plataforma completa</th><td><strong>$65</strong> <small>(en lugar de $75)</small></td><td>$500</td><td><strong>$2,999</strong></td></tr>
+      </tbody></table></div>
+    <p class="fine" style="margin-top:16px">Precios en pesos mexicanos. IVA no incluido. 10% de descuento pagando el año completo.</p>
+  </div>
+</section>
+
+<!-- ==================== Consultoría ==================== -->
+<section class="section consult" id="consultoria" aria-labelledby="t-consult">
+  <div class="wrap consult-grid">
+    <div>
+      <p class="kicker">RL Smart Solutions · Consultoría</p>
+      <h2 id="t-consult">Más que software: estrategia financiera para tu negocio</h2>
+      <p class="lead-sm">Te acompañamos con experiencia en contabilidad, finanzas, tesorería y planeación financiera para que tu empresa crezca con orden y con números claros.</p>
+      <a class="btn btn-primary btn-lg" href="https://wa.me/524921321473?text=Hola%2C%20me%20interesa%20la%20consultor%C3%ADa%20en%20estrategia%20financiera%20de%20RL%20Smart%20Solutions." target="_blank" rel="noopener">Solicitar cotización</a>
+      <p class="fine" style="margin-top:10px">Cotización según el alcance de cada proyecto.</p>
+    </div>
+    <div class="grid cols-2">
+      <article class="card"><h3>Diagnóstico financiero</h3><p>Dónde está tu negocio hoy: rentabilidad, márgenes y riesgos.</p></article>
+      <article class="card"><h3>Flujo de efectivo y tesorería</h3><p>Proyecciones y control del efectivo para que no te falte liquidez.</p></article>
+      <article class="card"><h3>Presupuestos y proyecciones</h3><p>Planeación financiera con metas medibles mes a mes.</p></article>
+      <article class="card"><h3>Costo laboral y nómina</h3><p>Cuánto te cuesta tu equipo y cómo optimizarlo dentro de la ley.</p></article>
+      <article class="card"><h3>Cumplimiento</h3><p>Orden fiscal y laboral, incluidas las obligaciones REPSE.</p></article>
+      <article class="card"><h3>Financiamiento</h3><p>Estrategias de financiamiento, incluido el plan piso para inventario automotriz.</p></article>
+    </div>
   </div>
 </section>
 
@@ -465,6 +585,10 @@ dialog.info::backdrop { background: rgb(11 31 51 / .55); }
       <h2 id="t-faq">Resolvemos tus dudas</h2>
     </div>
     <div class="faq">
+      <details><summary>¿Puedo contratar solo la asistencia?</summary><p>Sí. Asistencia es la base y Nómina y Talento son módulos opcionales que puedes agregar cuando los necesites, sin volver a capturar a tu equipo.</p></details>
+      <details><summary>¿El módulo de Nómina timbra los recibos?</summary><p>No. Calcula la nómina completa (ISR, IMSS, INFONAVIT, neto y costo patronal) con reportes y finiquitos; el timbrado del CFDI y el pago a bancos se hacen con el sistema y el banco de tu empresa.</p></details>
+      <details><summary>¿Talento sirve para la NOM-035?</summary><p>Sí. Incluye los cuestionarios oficiales del Diario Oficial, se contestan desde el celular y obtienes los resultados por categoría y dominio, con el reporte del centro de trabajo.</p></details>
+      <details><summary>¿Qué incluye la consultoría financiera?</summary><p>Diagnóstico, flujo de efectivo, presupuestos, costo laboral, cumplimiento y financiamiento. Cada proyecto se cotiza según su alcance.</p></details>
       <details><summary>¿Necesito comprar un reloj checador?</summary><p>No. Tus empleados usan su propio celular y tú imprimes el QR de cada sucursal en una hoja.</p></details>
       <details><summary>¿Sirve si tengo pocos empleados?</summary><p>Sí. Pagas $20 MXN al mes por cada empleado, así que funciona igual para un negocio de 2 personas que para una empresa con cientos.</p></details>
       <details><summary>¿Guardan la huella de mis empleados?</summary><p>No. La huella o el rostro nunca salen del celular; el sistema solo recibe una confirmación cifrada.</p></details>
@@ -588,13 +712,20 @@ dialog.info::backdrop { background: rgb(11 31 51 / .55); }
   var money = function (v) { return "$" + Math.round(v).toLocaleString("es-MX") + " MXN"; };
   function calc() {
     var n = Math.max(1, Math.min(150, Number(range.value) || 1));
-    var vals = { n: n, monthly: money(n * 20), annual: money(n * 20 * 12 * 0.9), annualSave: money(n * 20 * 12 * 0.1),
-      firstYear: money(599 + 11 * n * 20), firstYearAnnual: money(599 + 11 * n * 20 * 0.9) };
+    var nom = document.getElementById("mod-nom").checked, tal = document.getElementById("mod-tal").checked;
+    var mon, impl;
+    if (nom && tal) { mon = Math.max(500, n * 65); impl = 2999; }
+    else { mon = n * 20 + (nom ? Math.max(250, n * 25) : 0) + (tal ? Math.max(300, n * 30) : 0); impl = 599 + (nom ? 1499 : 0) + (tal ? 1499 : 0); }
+    var mods = "Asistencia" + (nom ? ", Nómina" : "") + (tal ? ", Talento" : "");
+    var vals = { n: n, impl: money(impl), monthly: money(mon), annual: money(mon * 12 * 0.9), annualSave: money(mon * 12 * 0.1),
+      firstYear: money(impl + 11 * mon), firstYearAnnual: money(impl + 11 * mon * 0.9) };
     out.textContent = String(n);
     document.querySelectorAll("[data-calc]").forEach(function (el) { el.textContent = vals[el.getAttribute("data-calc")]; });
-    document.getElementById("buy-calc").href = waLink("Hola, quiero comprar Controlacheck-RL para " + n + " empleados. Implementación $599 MXN y mensualidad de " + money(n * 20) + " + IVA.");
+    document.getElementById("buy-calc").href = waLink("Hola, quiero comprar Controlacheck-RL (" + mods + ") para " + n + " empleados. Implementación " + money(impl) + " y mensualidad de " + money(mon) + " + IVA.");
   }
   range.addEventListener("input", calc);
+  document.getElementById("mod-nom").addEventListener("change", calc);
+  document.getElementById("mod-tal").addEventListener("change", calc);
   calc();
 
   /* ----- Botón flotante: aparece al bajar ----- */
