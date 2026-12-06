@@ -280,6 +280,24 @@ dialog.info::backdrop { background: rgb(11 31 51 / .55); }
 .mod-table tr.free th, .mod-table tr.free td { background: var(--primary-soft); }
 @media (max-width: 900px) { .free-plan { grid-template-columns: 1fr; gap: 16px; padding: 22px 20px; } .free-plan .btn { white-space: normal; } }
 </style>
+<!-- Meta Pixel: escribe el ID entre las comillas para activarlo; vacío no carga nada -->
+<script>
+(function () {
+  var PIXEL_ID = "";
+  if (!PIXEL_ID) return;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq("init", PIXEL_ID);
+  fbq("track", "PageView");
+  // Clics: "Empieza gratis" / "Crear mi cuenta gratis" y botones de WhatsApp
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a) return;
+    var h = a.getAttribute("href") || "";
+    if (h.indexOf("app.controlacheck-rl.com/registro") !== -1) fbq("trackCustom", "EmpiezaGratis");
+    else if (h.indexOf("wa.me/") !== -1) fbq("track", "Contact");
+  }, true);
+})();
+</script>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -828,6 +846,7 @@ dialog.info::backdrop { background: rgb(11 31 51 / .55); }
       .then(function (res) {
         if (res && res.ok) {
           if (window.va) window.va("event", { name: "lead" });
+          if (window.fbq) window.fbq("track", "Lead");
           goToWhatsApp("¡Gracias, " + first + "!");
         } else {
           showError((res && res.message) || "No pudimos enviar tus datos. Intenta de nuevo.");
