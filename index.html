@@ -9,7 +9,7 @@
 <meta property="og:description" content="Gratis hasta 5 empleados. Checador desde el celular, nómina y gestión del talento en una sola plataforma. Para pymes, pequeños negocios y emprendedores.">
 <meta property="og:image" content="https://controlacheck-rl.com/portada-compartir.jpg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="800">
+<meta property="og:image:height" content="630">
 <meta name="theme-color" content="#102a43">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='3' width='22' height='26' rx='5' fill='%23102a43'/%3E%3Crect x='11' y='2' width='10' height='5' rx='1.5' fill='%23167d8d'/%3E%3Cpath d='M11 17l4 4 7-8' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
@@ -18,7 +18,7 @@
 :root {
   --navy: #102a43; --navy-dark: #0b1f33; --navy-soft: #e8eef4;
   --primary: #167d8d; --primary-dark: #11646f; --primary-soft: #e3f1f3;
-  --paper: #f4f7fa; --surface: #ffffff; --ink: #243447; --muted: #627487; --line: #dce5ed;
+  --paper: #f4f7fa; --surface: #ffffff; --ink: #243447; --muted: #556677; --line: #dce5ed;
   --success: #16845b; --success-dark: #116847; --success-soft: #e5f3ec;
   --warning: #b7791f; --warning-ink: #855810; --warning-soft: #fbf2e2;
   --danger: #c0392b; --danger-soft: #fbe9e7;
@@ -36,6 +36,7 @@ body { margin: 0; font-family: var(--font-sans); color: var(--ink); background: 
 img, svg, video { max-width: 100%; }
 a { color: var(--primary-dark); }
 h1, h2, h3 { color: var(--navy); line-height: 1.15; letter-spacing: -.02em; margin: 0; }
+h3 { line-height: 1.3; }
 p { margin: 0; }
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
 .tabular { font-variant-numeric: tabular-nums; }
@@ -51,8 +52,10 @@ p { margin: 0; }
 .btn-primary:hover { background: var(--primary-dark); color: #fff; }
 .btn-secondary { background: var(--surface); color: var(--navy); border-color: var(--line); }
 .btn-secondary:hover { border-color: var(--primary); color: var(--primary-dark); }
-.btn-wa { background: var(--success); color: #fff; }
-.btn-wa:hover { background: var(--success-dark); color: #fff; }
+.btn-wa { background: var(--navy); color: #fff; }
+.btn-wa:hover { background: var(--navy-dark); color: #fff; }
+.cta .btn-wa { background: #fff; color: var(--navy); }
+.cta .btn-wa:hover { background: var(--primary-soft); color: var(--navy); }
 .btn-sm { min-height: 40px; padding: 0 16px; font-size: 15px; border-radius: 10px; }
 .btn-lg { min-height: 56px; padding: 0 28px; font-size: 17px; }
 .btn svg { width: 20px; height: 20px; flex: none; }
@@ -64,7 +67,7 @@ p { margin: 0; }
 .brand svg { width: 30px; height: 30px; }
 .brand b { color: var(--primary-dark); font-weight: 800; }
 .nav { display: flex; align-items: center; gap: 4px; margin-left: auto; }
-.nav a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: 15px; padding: 8px 12px; border-radius: 8px; }
+.nav a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: 15px; white-space: nowrap; padding: 8px 10px; border-radius: 8px; }
 .nav a:hover { background: var(--paper); color: var(--navy); }
 .header-actions { display: flex; align-items: center; gap: 8px; }
 .login-link { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 10px; border-radius: 10px; color: var(--navy); font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap; }
@@ -77,7 +80,7 @@ p { margin: 0; }
 .mobile-menu a.link { display: flex; align-items: center; min-height: 48px; color: var(--ink); text-decoration: none; font-weight: 600; border-bottom: 1px solid var(--line); }
 .mobile-menu .btn { margin-top: 12px; }
 .header.open .mobile-menu { display: block; }
-@media (max-width: 1120px) {
+@media (max-width: 1240px) {
   .nav, .header-actions .btn-secondary, .header-actions .login-link { display: none; }
   .menu-btn { display: inline-flex; }
   .header-actions { margin-left: auto; }
@@ -89,12 +92,12 @@ p { margin: 0; }
 .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: var(--primary-soft); color: var(--primary-dark); font-weight: 600; font-size: 14px; }
 .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--primary); }
 .h1-accent { color: var(--primary-dark); }
-.hero h1 { margin-top: 18px; font-size: clamp(30px, 3.7vw, 46px); font-weight: 800; max-width: 19ch; }
+.hero h1 { margin-top: 18px; font-size: clamp(34px, 3.9vw, 54px); line-height: 1.08; font-weight: 800; letter-spacing: -.03em; max-width: 19ch; }
 .hero .lead { margin-top: 18px; font-size: clamp(17px, 1.6vw, 19px); color: var(--muted); max-width: 54ch; }
 .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .hero-note { margin-top: 16px; font-size: 14px; color: var(--muted); }
-.hero-note small { font-size: 12px; }
-.hero-visual { background: var(--navy); border-radius: 24px; padding: clamp(16px, 3vw, 28px); box-shadow: var(--shadow-float); }
+.hero-note small { font-size: 14px; }
+.hero-visual { background: none; padding: 0; }
 .hero-art { display: block; width: 100%; height: auto; }
 .trust { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 26px; font-size: 14px; font-weight: 600; color: var(--ink); }
 .trust span { display: inline-flex; align-items: center; gap: 8px; }
@@ -112,7 +115,7 @@ p { margin: 0; }
 .section.alt { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .section-head { max-width: 720px; margin-bottom: clamp(28px, 4vw, 44px); }
 .kicker { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--primary-dark); }
-.section h2 { margin-top: 10px; font-size: clamp(26px, 3.2vw, 38px); font-weight: 800; }
+.section h2 { margin-top: 10px; font-size: clamp(26px, 3vw, 40px); font-weight: 800; }
 .section-head p { margin-top: 12px; color: var(--muted); }
 .grid { display: grid; gap: 16px; }
 .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -121,16 +124,17 @@ p { margin: 0; }
 @media (max-width: 600px) { .cols-4, .cols-3 { grid-template-columns: 1fr; } }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow-card); }
 .section.alt .card { background: var(--paper); box-shadow: none; }
-.card h3 { font-size: 18px; font-weight: 700; }
+.card h3 { font-size: 19px; font-weight: 700; }
 .card p { margin-top: 8px; color: var(--muted); font-size: 16px; }
 .icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--primary-soft); color: var(--primary-dark); margin-bottom: 14px; }
 .icon svg { width: 22px; height: 22px; }
 .step-n { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--navy); color: #fff; font-weight: 700; margin-bottom: 14px; }
 .pain h3 { display: flex; gap: 10px; align-items: flex-start; }
 .pain h3::before { content: ""; flex: none; width: 10px; height: 10px; margin-top: 7px; border-radius: 50%; background: var(--danger); }
-.card.featured, .section.alt .card.featured { background: var(--navy); border-color: var(--navy); }
-.card.featured h3 { color: #fff; }
-.card.featured p { color: rgb(255 255 255 / .82); }
+.card.featured, .section.alt .card.featured { background: var(--primary-soft); border-color: var(--primary); }
+.card.featured h3 { color: var(--navy); }
+.card.featured p { color: var(--ink); }
+.card.featured a { color: var(--primary-dark); font-weight: 600; }
 
 /* ---------- Video ---------- */
 .video-wrap { max-width: 960px; margin: 0 auto; }
@@ -138,7 +142,7 @@ p { margin: 0; }
 .video-wrap p { margin-top: 12px; text-align: center; color: var(--muted); font-size: 15px; }
 
 /* ---------- Precio ---------- */
-.pricing { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.pricing { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
 @media (max-width: 960px) { .pricing { grid-template-columns: minmax(0, 1fr); } }
 .price-card .btn { white-space: normal; text-align: center; line-height: 1.25; }
 @media (max-width: 400px) {
@@ -162,7 +166,7 @@ p { margin: 0; }
 .price-card.main .price { color: #fff; }
 .price small { font-size: 16px; font-weight: 500; letter-spacing: 0; color: var(--muted); }
 .price-card.main .price small { color: rgb(255 255 255 / .75); }
-.tax { font-size: 12px; color: var(--muted); margin-top: -6px; }
+.tax { font-size: 14px; color: var(--muted); margin-top: -6px; }
 .price-card ul { margin: 4px 0 0; padding-left: 20px; display: grid; gap: 6px; font-size: 15px; }
 .badge { align-self: flex-start; padding: 6px 12px; border-radius: 999px; background: var(--warning-soft); color: var(--warning-ink); font-size: 14px; font-weight: 700; }
 .price-card .btn { margin-top: auto; }
@@ -171,11 +175,11 @@ p { margin: 0; }
 .calc-row { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; padding: 12px 14px; border-radius: 12px; background: var(--surface); font-size: 15px; }
 .calc-row strong { font-size: 18px; color: var(--navy); }
 .calc-row.save { border: 1.5px solid var(--warning); flex-wrap: wrap; }
-.calc-row.save em { flex-basis: 100%; font-style: normal; font-size: 13px; font-weight: 700; color: var(--warning-ink); }
+.calc-row.save em { flex-basis: 100%; font-style: normal; font-size: 14px; font-weight: 700; color: var(--warning-ink); }
 .calc-label { display: flex; justify-content: space-between; align-items: baseline; font-weight: 600; }
 .calc-label output { font-size: 26px; font-weight: 800; color: var(--navy); }
 input[type="range"] { width: 100%; min-height: 44px; accent-color: var(--primary); }
-.fine { font-size: 12px; color: var(--muted); }
+.fine { font-size: 14px; color: var(--muted); }
 
 /* ---------- Seguridad ---------- */
 .security { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 40px; align-items: start; }
@@ -230,7 +234,7 @@ dialog.info::backdrop { background: rgb(11 31 51 / .55); }
 .field input::placeholder { color: var(--muted); font-weight: 400; }
 .field input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary); }
 .field input[aria-invalid="true"] { border-color: var(--danger); }
-.field .hint { margin-top: 4px; font-size: 13px; color: var(--muted); }
+.field .hint { margin-top: 4px; font-size: 14px; color: var(--muted); }
 .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45; }
 .consent input { width: 20px; height: 20px; margin-top: 1px; accent-color: var(--primary); flex: none; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
@@ -259,26 +263,21 @@ dialog.info::backdrop { background: rgb(11 31 51 / .55); }
 .mod-table th,.mod-table td{padding:12px 14px;border-top:1px solid var(--line);text-align:left}
 .mod-table thead th{background:var(--navy);color:#fff;border-top:0;font-size:14px}
 .mod-table tr.hl{background:var(--primary-soft)}
-.consult{background:var(--navy);color:#fff}
-.consult .kicker{color:#8fd3dc}
-.consult h2{color:#fff}
-.consult .lead-sm{color:#d6e2ee;font-size:18px;margin:12px 0 20px}
-.consult .fine{color:#a9bccf}
+.consult{background:var(--surface);border-top:1px solid var(--line)}
+.consult .lead-sm{color:var(--ink);font-size:18px;margin:12px 0 20px}
 .consult-grid{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));align-items:start}
-.consult .card{background:#183d5a;border-color:#2a4e6e;color:#d6e2ee}
-.consult .card h3{color:#fff}
-.consult .card p{color:#c3d3e3}
+.consult .card{background:var(--paper);box-shadow:none}
 .consult-grid .grid.cols-2{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
-.hero-img{display:block;width:100%;height:auto;max-width:620px;margin-inline:auto;filter:drop-shadow(0 24px 40px rgba(16,42,67,.18))}
+.hero-img{display:block;width:100%;height:auto;max-width:640px;margin-inline:auto}
 /* Plan Gratis */
-.free-plan { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; gap: 24px; align-items: center; margin-bottom: 20px; padding: 26px 28px; border-radius: 18px; border: 2px solid var(--success); background: var(--success-soft); }
-.free-plan .label { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--success-dark); }
+.free-plan { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; gap: 24px; align-items: center; margin-bottom: 20px; padding: 26px 28px; border-radius: 18px; border: 2px solid var(--primary); background: var(--primary-soft); }
+.free-plan .label { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--primary-dark); }
 .free-plan .price { margin: 4px 0 0; font-size: 40px; font-weight: 800; line-height: 1.05; color: var(--navy); }
 .free-plan .price small { display: inline-block; font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--muted); }
 .free-plan p.sub { margin: 6px 0 0; color: var(--ink); font-size: 15px; }
 .free-plan ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 15px; }
 .free-plan .btn { white-space: nowrap; }
-.mod-table tr.free th, .mod-table tr.free td { background: var(--success-soft); }
+.mod-table tr.free th, .mod-table tr.free td { background: var(--primary-soft); }
 @media (max-width: 900px) { .free-plan { grid-template-columns: 1fr; gap: 16px; padding: 22px 20px; } .free-plan .btn { white-space: normal; } }
 </style>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
@@ -346,7 +345,7 @@ dialog.info::backdrop { background: rgb(11 31 51 / .55); }
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Instalación incluida</span>
       </div>
     </div>
-    <div class="hero-visual"><img class="hero-img" src="/portada-dispositivos.webp" width="699" height="574" alt="Controlacheck-RL en computadora y celular: panel con colaboradores, asistencia, retardos y productividad, y un registro exitoso con código QR." fetchpriority="high"></div>
+    <div class="hero-visual"><img class="hero-img" src="/portada-dispositivos.webp" width="1400" height="1148" alt="Ilustración de Controlacheck-RL: en la computadora, el panel de asistencia del día con presentes, retardos y faltas; en el celular, una entrada registrada con código QR y huella." fetchpriority="high"></div>
   </div>
 </section>
 
@@ -360,9 +359,7 @@ dialog.info::backdrop { background: rgb(11 31 51 / .55); }
     <div class="video-wrap">
       <video poster="portada.jpg" controls playsinline preload="metadata" aria-label="Video: cómo funciona Controlacheck-RL">
         <source src="controlacheck.mp4" type="video/mp4">
-        <source src="video/controlacheck.mp4" type="video/mp4">
         <source src="controlacheck.webm" type="video/webm">
-        <source src="video/controlacheck.webm" type="video/webm">
         <p>Tu navegador no puede reproducir el video. <a href="controlacheck.mp4">Descárgalo aquí</a>.</p>
       </video>
       <p>Activa el sonido. Tus empleados checan con QR y huella; tú ves todo en tiempo real.</p>
@@ -463,10 +460,10 @@ dialog.info::backdrop { background: rgb(11 31 51 / .55); }
       <h2 id="t-talento">Evalúa. Desarrolla. Decide.</h2>
     </div>
     <div class="grid cols-4">
-      <article class="card"><h3>Estructura</h3><ul class="checklist"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Organigrama automático</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Puestos con descripción e IA</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Expediente digital con documentos</span></li></ul></article>
+      <article class="card"><h3>Estructura</h3><ul class="checklist"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Organigrama automático</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Puestos con descripción (IA próximamente)</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Expediente digital con documentos</span></li></ul></article>
       <article class="card"><h3>Desempeño</h3><ul class="checklist"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Evaluaciones de 90° a 360°</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Evaluación gerencial</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Respuesta desde el celular por WhatsApp</span></li></ul></article>
       <article class="card"><h3>Desarrollo</h3><ul class="checklist"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Competencias y brechas</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Capacitación con constancias</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Reclutamiento, carrera y sucesión</span></li></ul></article>
-      <article class="card"><h3>Cumplimiento e inteligencia</h3><ul class="checklist"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>NOM-035 con los cuestionarios oficiales</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Tablero de RH</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Asistente RL Talent AI</span></li></ul></article>
+      <article class="card"><h3>Cumplimiento e inteligencia</h3><ul class="checklist"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>NOM-035 con los cuestionarios oficiales</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Tablero de RH</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Asistente RL Talent AI (próximamente)</span></li></ul></article>
     </div>
   </div>
 </section>
@@ -483,7 +480,7 @@ dialog.info::backdrop { background: rgb(11 31 51 / .55); }
       <article class="card"><h3>Pequeños negocios</h3><p>Tienda, consultorio, restaurante o taller: sabes a qué hora llega cada quien sin estar ahí.</p></article>
       <article class="card"><h3>Emprendedores</h3><p>Tu primer equipo con orden desde el inicio, pagando solo por los empleados que tienes.</p></article>
       <article class="card"><h3>Pymes</h3><p>Horarios, turnos, incidencias y reportes para la nómina, sin capturar a mano.</p></article>
-      <article class="card featured"><h3>Empresas con sucursales</h3><p>Un QR por sucursal y un solo panel para ver a todo tu personal.</p></article>
+      <article class="card"><h3>Empresas con sucursales</h3><p>Un QR por sucursal y un solo panel para ver a todo tu personal.</p></article>
     </div>
   </div>
 </section>
@@ -508,7 +505,7 @@ dialog.info::backdrop { background: rgb(11 31 51 / .55); }
         <li>Permisos, faltas y correcciones</li>
         <li>Historial completo y reporte individual en PDF</li>
       </ul>
-      <a class="btn btn-wa btn-lg" href="https://app.controlacheck-rl.com/registro">Crear mi cuenta gratis</a>
+      <a class="btn btn-primary btn-lg" href="https://app.controlacheck-rl.com/registro">Crear mi cuenta gratis</a>
     </article>
     <div class="pricing">
       <article class="price-card main">
@@ -559,7 +556,7 @@ dialog.info::backdrop { background: rgb(11 31 51 / .55); }
         <tr><th scope="row">+ Talento</th><td>+ $30</td><td>$300</td><td>+ $1,499</td></tr>
         <tr class="hl"><th scope="row">Plataforma completa</th><td><strong>$65</strong> <small>(en lugar de $75)</small></td><td>$500</td><td><strong>$2,999</strong></td></tr>
       </tbody></table></div>
-    <p class="fine" style="margin-top:16px">El plan Gratis incluye Asistencia básica para 1 sucursal; varias sucursales, home office, trabajo en campo, reportes avanzados, analítica, IA, Nómina y Talento son de los planes de pago (los ves con candado dentro de la app). Precios en pesos mexicanos. IVA no incluido. 10% de descuento pagando el año completo.</p>
+    <p class="fine" style="margin-top:16px">El plan Gratis incluye Asistencia básica para 1 sucursal; varias sucursales, home office, trabajo en campo, reportes avanzados, analítica, Nómina y Talento son de los planes de pago (la IA llega próximamente) (los ves con candado dentro de la app). Precios en pesos mexicanos. IVA no incluido. 10% de descuento pagando el año completo.</p>
   </div>
 </section>
 
