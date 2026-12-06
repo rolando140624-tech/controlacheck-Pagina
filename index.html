@@ -11,13 +11,14 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="theme-color" content="#102a43">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='3' width='22' height='26' rx='5' fill='%23102a43'/%3E%3Crect x='11' y='2' width='10' height='5' rx='1.5' fill='%23167d8d'/%3E%3Cpath d='M11 17l4 4 7-8' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='3' width='22' height='26' rx='5' fill='%23102a43'/%3E%3Crect x='11' y='2' width='10' height='5' rx='1.5' fill='%23f59e0b'/%3E%3Cpath d='M11 17l4 4 7-8' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face { font-family: "Manrope"; src: url("manrope.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
 :root {
   --navy: #102a43; --navy-dark: #0b1f33; --navy-soft: #e8eef4;
   --primary: #167d8d; --primary-dark: #11646f; --primary-soft: #e3f1f3;
+  --accent: #f59e0b; --accent-dark: #d97706; --accent-soft: #fef3c7; --accent-ink: #102a43;
   --paper: #f4f7fa; --surface: #ffffff; --ink: #243447; --muted: #556677; --line: #dce5ed;
   --success: #16845b; --success-dark: #116847; --success-soft: #e5f3ec;
   --warning: #b7791f; --warning-ink: #855810; --warning-soft: #fbf2e2;
@@ -48,8 +49,8 @@ p { margin: 0; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 12px;
   font: 600 16px/1 var(--font-sans); text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: background-color .15s, border-color .15s, color .15s, transform .05s; white-space: nowrap; }
 .btn:active { transform: translateY(1px); }
-.btn-primary { background: var(--primary); color: #fff; box-shadow: 0 1px 2px rgb(16 42 67 / .12); }
-.btn-primary:hover { background: var(--primary-dark); color: #fff; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); font-weight: 700; box-shadow: 0 1px 2px rgb(16 42 67 / .12); }
+.btn-primary:hover { background: var(--accent-dark); color: var(--accent-ink); }
 .btn-secondary { background: var(--surface); color: var(--navy); border-color: var(--line); }
 .btn-secondary:hover { border-color: var(--primary); color: var(--primary-dark); }
 .btn-wa { background: var(--navy); color: #fff; }
@@ -59,6 +60,12 @@ p { margin: 0; }
 .btn-sm { min-height: 40px; padding: 0 16px; font-size: 15px; border-radius: 10px; }
 .btn-lg { min-height: 56px; padding: 0 28px; font-size: 17px; }
 .btn svg { width: 20px; height: 20px; flex: none; }
+
+/* ---------- Barra 2027 ---------- */
+.law-bar { background: var(--navy); color: #fff; font-size: 14px; line-height: 1.4; }
+.law-bar .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 12px; padding-top: 9px; padding-bottom: 9px; text-align: center; }
+.law-bar strong { color: var(--accent); }
+.law-bar a { color: #fff; font-weight: 700; }
 
 /* ---------- Encabezado ---------- */
 .header { position: sticky; top: 0; z-index: 40; background: rgb(255 255 255 / .92); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top, 0px); }
@@ -85,6 +92,13 @@ p { margin: 0; }
   .menu-btn { display: inline-flex; }
   .header-actions { margin-left: auto; }
 }
+
+/* ---------- Caja de precio en la portada ---------- */
+.price-box { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-top: 24px; padding: 16px 20px; border-radius: 16px; background: var(--surface); border: 2px solid var(--accent); box-shadow: var(--shadow-card); max-width: 560px; }
+.price-box .big { font-size: clamp(34px, 4vw, 44px); font-weight: 800; letter-spacing: -.03em; line-height: 1; color: var(--navy); }
+.price-box .big small { font-size: 16px; font-weight: 600; letter-spacing: 0; color: var(--muted); }
+.price-box .tag { padding: 5px 10px; border-radius: 999px; background: var(--accent-soft); color: #7c4a03; font-size: 14px; font-weight: 700; }
+.price-box p { flex-basis: 100%; font-size: 14px; color: var(--muted); }
 
 /* ---------- Hero ---------- */
 .hero { padding: clamp(40px, 7vw, 88px) 0 clamp(40px, 6vw, 72px); }
@@ -178,7 +192,7 @@ p { margin: 0; }
 .calc-row.save em { flex-basis: 100%; font-style: normal; font-size: 14px; font-weight: 700; color: var(--warning-ink); }
 .calc-label { display: flex; justify-content: space-between; align-items: baseline; font-weight: 600; }
 .calc-label output { font-size: 26px; font-weight: 800; color: var(--navy); }
-input[type="range"] { width: 100%; min-height: 44px; accent-color: var(--primary); }
+input[type="range"] { width: 100%; min-height: 44px; accent-color: var(--accent-dark); }
 .fine { font-size: 14px; color: var(--muted); }
 
 /* ---------- Seguridad ---------- */
@@ -215,6 +229,12 @@ input[type="range"] { width: 100%; min-height: 44px; accent-color: var(--primary
 /* ---------- Botón flotante ---------- */
 .float-buy { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 30; box-shadow: var(--shadow-float); opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity .25s, transform .25s; border-radius: 999px; }
 .float-buy.show { opacity: 1; transform: none; pointer-events: auto; }
+.float-buy { right: 88px; }
+.float-wa { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 31; width: 56px; height: 56px; border-radius: 50%; background: #25d366; color: #fff; display: grid; place-items: center; box-shadow: var(--shadow-float); }
+.float-wa { opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity .25s, transform .25s; }
+.float-wa.show { opacity: 1; transform: none; pointer-events: auto; }
+.float-wa:hover { background: #1ebe5b; }
+.float-wa svg { width: 30px; height: 30px; }
 
 /* Escaneo del QR en la ilustración (solo si se permite movimiento) */
 @media (prefers-reduced-motion: no-preference) { .cc-scan { animation: cc-scan 2.8s ease-in-out infinite; } }
@@ -303,19 +323,27 @@ dialog.info::backdrop { background: rgb(11 31 51 / .55); }
 </head>
 <body>
 
+<!-- ==================== Barra 2027 ==================== -->
+<div class="law-bar" role="note">
+  <div class="wrap">
+    <span id="law-text"><strong>Faltan <span id="law-days">25</span> días:</strong> desde el 1 de enero de 2027 el registro electrónico de la jornada es obligatorio.</span>
+    <a href="https://app.controlacheck-rl.com/registro">Cumple desde hoy, gratis →</a>
+  </div>
+</div>
+
 <!-- ==================== Encabezado ==================== -->
 <header class="header" id="top">
   <div class="wrap header-bar">
     <a class="brand" href="#top" aria-label="Controlacheck-RL, inicio">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="3" width="22" height="26" rx="5" fill="#102a43"/><rect x="11" y="2" width="10" height="5" rx="1.5" fill="#167d8d"/><path d="M11 17l4 4 7-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="3" width="22" height="26" rx="5" fill="#102a43"/><rect x="11" y="2" width="10" height="5" rx="1.5" fill="#f59e0b"/><path d="M11 17l4 4 7-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span>Controlacheck<b>-RL</b></span>
     </a>
     <nav class="nav" aria-label="Principal">
       <a href="#como-funciona">Cómo funciona</a>
       <a href="#modulos">Módulos</a>
       <a href="#precio">Precio</a>
-      <a href="#consultoria">Consultoría</a>
       <a href="#preguntas">Preguntas</a>
+      <a href="#consultoria">Consultoría</a>
     </nav>
     <div class="header-actions">
       <a class="login-link" href="https://app.controlacheck-rl.com/login">
@@ -334,8 +362,8 @@ dialog.info::backdrop { background: rgb(11 31 51 / .55); }
       <a class="link" href="#como-funciona">Cómo funciona</a>
       <a class="link" href="#modulos">Módulos</a>
       <a class="link" href="#precio">Precio</a>
-      <a class="link" href="#consultoria">Consultoría</a>
       <a class="link" href="#preguntas">Preguntas</a>
+      <a class="link" href="#consultoria">Consultoría</a>
       <a class="link" href="https://app.controlacheck-rl.com/login">Iniciar sesión (clientes)</a>
       <button type="button" class="btn btn-secondary" data-open-info>Más información</button>
       <a class="btn btn-primary" href="https://app.controlacheck-rl.com/registro">Empieza gratis · hasta 5 empleados</a>
@@ -352,15 +380,20 @@ dialog.info::backdrop { background: rgb(11 31 51 / .55); }
       <span class="eyebrow">Asistencia · Nómina · Talento</span>
       <h1>Tu equipo checa con su celular. <span class="h1-accent">Tu nómina y tu talento, en el mismo lugar.</span></h1>
       <p class="lead">Sin relojes caros ni libretas. Controla la asistencia desde el celular, calcula la nómina con esos mismos datos y gestiona el crecimiento de tu equipo. Para pymes, pequeños negocios y emprendedores.</p>
+      <div class="price-box" aria-label="Precio">
+        <span class="big">$14 <small>MXN por empleado al mes</small></span>
+        <span class="tag">Sin costo de implementación</span>
+        <p>Gratis para siempre hasta 5 empleados, sin tarjeta. IVA no incluido. Nómina y Talento, módulos opcionales.</p>
+      </div>
       <div class="hero-ctas">
         <a class="btn btn-primary btn-lg" href="https://app.controlacheck-rl.com/registro">Empieza gratis · hasta 5 empleados</a>
-        <a class="btn btn-secondary btn-lg" href="https://wa.me/528997490292?text=Hola%2C%20quiero%20comprar%20Controlacheck-RL." target="_blank" rel="noopener">Comprar desde $14 por empleado</a>
+        <a class="btn btn-secondary btn-lg" href="https://wa.me/528997490292?text=Hola%2C%20quiero%20comprar%20Controlacheck-RL." target="_blank" rel="noopener">Comprar por WhatsApp</a>
       </div>
-      <p class="hero-note"><strong style="color:var(--success-dark)">Gratis para siempre hasta 5 empleados, sin tarjeta.</strong> Con más empleados, Asistencia: $14 MXN por empleado al mes, sin costo de implementación. Nómina y Talento, módulos opcionales. <small>IVA no incluido.</small> <a href="#video">Ver el video de 38 segundos</a></p>
+      <p class="hero-note"><a href="#video">Ver el video de 38 segundos</a></p>
       <div class="trust" aria-label="Ventajas">
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Sin comprar aparatos</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Android y iPhone</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Instalación incluida</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Hecho en México</span>
       </div>
     </div>
     <div class="hero-visual"><img class="hero-img" src="/portada-dispositivos.webp" width="1400" height="1148" alt="Ilustración de Controlacheck-RL: en la computadora, el dashboard con la asistencia de hoy, los indicadores de presentes, faltas y retardos y la tabla de checadas; en el celular, una entrada registrada con código QR y huella." fetchpriority="high"></div>
@@ -396,9 +429,6 @@ dialog.info::backdrop { background: rgb(11 31 51 / .55); }
       <article class="card pain"><h3>La libreta o el Excel nadie los revisa</h3><p>Se firman horas de memoria y al final del mes nadie sabe quién llegó tarde.</p></article>
       <article class="card pain"><h3>Horas extra que nadie autorizó</h3><p>Se pagan tiempos que no se trabajaron o que no se aprobaron, y nadie lo nota a tiempo.</p></article>
       <article class="card pain"><h3>El cierre de nómina, a mano</h3><p>Cada quincena se capturan retardos, faltas e incidencias uno por uno.</p></article>
-      <article class="card pain"><h3>La nómina en Excel, con errores</h3><p>Fórmulas de ISR e IMSS que nadie revisa y que cambian cada año.</p></article>
-      <article class="card pain"><h3>Evaluaciones a ojo</h3><p>Aumentos y promociones sin datos, y expedientes incompletos en carpetas.</p></article>
-      <article class="card pain"><h3>Decisiones sin números</h3><p>No sabes cuánto te cuesta realmente tu equipo ni dónde se te va el dinero.</p></article>
     </div>
   </div>
 </section>
@@ -578,27 +608,6 @@ dialog.info::backdrop { background: rgb(11 31 51 / .55); }
   </div>
 </section>
 
-<!-- ==================== Consultoría ==================== -->
-<section class="section consult" id="consultoria" aria-labelledby="t-consult">
-  <div class="wrap consult-grid">
-    <div>
-      <p class="kicker">RL Smart Solutions · Consultoría</p>
-      <h2 id="t-consult">Más que software: estrategia financiera para tu negocio</h2>
-      <p class="lead-sm">Te acompañamos con experiencia en contabilidad, finanzas, tesorería y planeación financiera para que tu empresa crezca con orden y con números claros.</p>
-      <a class="btn btn-primary btn-lg" href="https://wa.me/528997490292?text=Hola%2C%20me%20interesa%20la%20consultor%C3%ADa%20en%20estrategia%20financiera%20de%20RL%20Smart%20Solutions." target="_blank" rel="noopener">Solicitar cotización</a>
-      <p class="fine" style="margin-top:10px">Cotización según el alcance de cada proyecto.</p>
-    </div>
-    <div class="grid cols-2">
-      <article class="card"><h3>Diagnóstico financiero</h3><p>Dónde está tu negocio hoy: rentabilidad, márgenes y riesgos.</p></article>
-      <article class="card"><h3>Flujo de efectivo y tesorería</h3><p>Proyecciones y control del efectivo para que no te falte liquidez.</p></article>
-      <article class="card"><h3>Presupuestos y proyecciones</h3><p>Planeación financiera con metas medibles mes a mes.</p></article>
-      <article class="card"><h3>Costo laboral y nómina</h3><p>Cuánto te cuesta tu equipo y cómo optimizarlo dentro de la ley.</p></article>
-      <article class="card"><h3>Cumplimiento</h3><p>Orden fiscal y laboral, incluidas las obligaciones REPSE.</p></article>
-      <article class="card"><h3>Financiamiento</h3><p>Estrategias de financiamiento, incluido el plan piso para inventario automotriz.</p></article>
-    </div>
-  </div>
-</section>
-
 <!-- ==================== Seguridad ==================== -->
 <section class="section alt" aria-labelledby="t-seg">
   <div class="wrap security">
@@ -623,21 +632,37 @@ dialog.info::backdrop { background: rgb(11 31 51 / .55); }
       <h2 id="t-faq">Resolvemos tus dudas</h2>
     </div>
     <div class="faq">
+      <details><summary>¿Me sirve para el registro electrónico de jornada de 2027?</summary><p>Sí. Cada entrada y salida queda registrada electrónicamente con la hora del servidor, la sucursal y una bitácora de cualquier corrección, y descargas el registro de cada persona en Excel o PDF cuando te lo pidan. Las reglas finales las publicará la STPS; si cambian los requisitos, actualizamos la plataforma.</p></details>
       <details><summary>¿De verdad es gratis?</summary><p>Sí. Si tienes hasta 5 empleados, usas el checador sin pagar, sin tarjeta y sin fecha de vencimiento. Incluye checada con QR y huella o Face ID, 1 sucursal, horarios, hora de comida, permisos y correcciones, el historial completo y el reporte individual en PDF. Las demás funciones las ves con candado dentro de la app y las activas cuando quieras.</p></details>
-      <details><summary>¿Cómo creo mi cuenta gratis?</summary><p>Llena el <a href="https://app.controlacheck-rl.com/registro">registro</a> con tus datos y tu WhatsApp. Te damos un código que nos envías por WhatsApp para confirmar tu número; revisamos tu solicitud y te mandamos el enlace para crear tu contraseña. Después entras con tu número de WhatsApp.</p></details>
-      <details><summary>¿Puedo contratar solo la asistencia?</summary><p>Sí. Asistencia es la base y Nómina y Talento son módulos opcionales que puedes agregar cuando los necesites, sin volver a capturar a tu equipo.</p></details>
       <details><summary>¿El módulo de Nómina timbra los recibos?</summary><p>No. Calcula la nómina completa (ISR, IMSS, INFONAVIT, neto y costo patronal) con reportes y finiquitos; el timbrado del CFDI y el pago a bancos se hacen con el sistema y el banco de tu empresa.</p></details>
-      <details><summary>¿Talento sirve para la NOM-035?</summary><p>Sí. Incluye los cuestionarios oficiales del Diario Oficial, se contestan desde el celular y obtienes los resultados por categoría y dominio, con el reporte del centro de trabajo.</p></details>
-      <details><summary>¿Qué incluye la consultoría financiera?</summary><p>Diagnóstico, flujo de efectivo, presupuestos, costo laboral, cumplimiento y financiamiento. Cada proyecto se cotiza según su alcance.</p></details>
       <details><summary>¿Necesito comprar un reloj checador?</summary><p>No. Tus empleados usan su propio celular y tú imprimes el QR de cada sucursal en una hoja.</p></details>
-      <details><summary>¿Sirve si tengo pocos empleados?</summary><p>Sí. Hasta 5 empleados es gratis. Desde el sexto pagas $14 MXN al mes por cada empleado, sin costo de implementación, así que funciona igual para un negocio de 2 personas que para una empresa con cientos.</p></details>
       <details><summary>¿Guardan la huella de mis empleados?</summary><p>No. La huella o el rostro nunca salen del celular; el sistema solo recibe una confirmación cifrada.</p></details>
-      <details><summary>¿Funciona en iPhone y Android?</summary><p>Sí. Se abre desde el navegador y se puede instalar en la pantalla de inicio como una app.</p></details>
       <details><summary>¿Qué pasa si no hay internet?</summary><p>Para proteger tus registros, las checadas se hacen con conexión. La app avisa claramente cuando no hay internet.</p></details>
       <details><summary>¿Puedo tener varias sucursales?</summary><p>Sí. Cada sucursal tiene su QR y ves todo en un solo panel, con filtros por sucursal y departamento.</p></details>
       <details><summary>¿Cuánto cuesta la implementación?</summary><p>Nada en Asistencia. Configuramos tu empresa, sucursales y horarios, te entregamos tu QR para imprimir, damos de alta a tu equipo y hacemos juntos la primera checada, sin costo. Nómina y Talento tienen una implementación de $1,499 MXN cada uno, o $2,499 MXN la plataforma completa.</p></details>
       <details><summary>¿Tienen soporte técnico?</summary><p>Sí. Si tienes una duda o algo no funciona, escríbenos por WhatsApp al 899 749 0292 o al correo ventasrlogistica@gmail.com y te ayudamos.</p></details>
       <details><summary>¿Cuánto pago al mes?</summary><p>$14 MXN al mes por cada empleado activo, más IVA, desde el primer mes. Si pagas el año completo obtienes 10% de descuento. Si das de baja a alguien, dejas de pagar por esa persona.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Consultoría ==================== -->
+<section class="section consult" id="consultoria" aria-labelledby="t-consult">
+  <div class="wrap consult-grid">
+    <div>
+      <p class="kicker">RL Smart Solutions · Consultoría</p>
+      <h2 id="t-consult">Más que software: estrategia financiera para tu negocio</h2>
+      <p class="lead-sm">Te acompañamos con experiencia en contabilidad, finanzas, tesorería y planeación financiera para que tu empresa crezca con orden y con números claros.</p>
+      <a class="btn btn-primary btn-lg" href="https://wa.me/528997490292?text=Hola%2C%20me%20interesa%20la%20consultor%C3%ADa%20en%20estrategia%20financiera%20de%20RL%20Smart%20Solutions." target="_blank" rel="noopener">Solicitar cotización</a>
+      <p class="fine" style="margin-top:10px">Cotización según el alcance de cada proyecto.</p>
+    </div>
+    <div class="grid cols-2">
+      <article class="card"><h3>Diagnóstico financiero</h3><p>Dónde está tu negocio hoy: rentabilidad, márgenes y riesgos.</p></article>
+      <article class="card"><h3>Flujo de efectivo y tesorería</h3><p>Proyecciones y control del efectivo para que no te falte liquidez.</p></article>
+      <article class="card"><h3>Presupuestos y proyecciones</h3><p>Planeación financiera con metas medibles mes a mes.</p></article>
+      <article class="card"><h3>Costo laboral y nómina</h3><p>Cuánto te cuesta tu equipo y cómo optimizarlo dentro de la ley.</p></article>
+      <article class="card"><h3>Cumplimiento</h3><p>Orden fiscal y laboral, incluidas las obligaciones REPSE.</p></article>
+      <article class="card"><h3>Financiamiento</h3><p>Estrategias de financiamiento, incluido el plan piso para inventario automotriz.</p></article>
     </div>
   </div>
 </section>
@@ -674,6 +699,9 @@ dialog.info::backdrop { background: rgb(11 31 51 / .55); }
   </div>
 </footer>
 
+<a class="float-wa" id="float-wa" tabindex="-1" aria-hidden="true" href="https://wa.me/528997490292?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20Controlacheck-RL." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2Zm5.8 14.13c-.24.68-1.42 1.3-1.95 1.34-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.83 0-1.34.7-2 .95-2.28.25-.27.54-.34.72-.34h.52c.17 0 .39-.06.61.47.24.55.79 1.9.86 2.04.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.28-.12.56.16.27.71 1.17 1.52 1.9 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.8.86-1.07.18-.27.36-.23.61-.14.25.09 1.58.75 1.85.88.27.14.45.2.52.32.07.11.07.66-.17 1.34Z"/></svg>
+</a>
 <a class="btn btn-primary float-buy" id="float-buy" href="https://app.controlacheck-rl.com/registro" aria-label="Empieza gratis con hasta 5 empleados" tabindex="-1" aria-hidden="true">
     Empieza gratis
 </a>
@@ -767,13 +795,28 @@ dialog.info::backdrop { background: rgb(11 31 51 / .55); }
   document.getElementById("mod-tal").addEventListener("change", calc);
   calc();
 
+  /* ----- Barra 2027: días que faltan (hora de la Ciudad de México) ----- */
+  (function () {
+    var hoy = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Mexico_City" }));
+    hoy.setHours(0, 0, 0, 0);
+    var dias = Math.round((new Date(2027, 0, 1) - hoy) / 86400000);
+    var el = document.getElementById("law-text");
+    if (dias > 1) document.getElementById("law-days").textContent = String(dias);
+    else if (dias === 1) el.innerHTML = "<strong>Falta 1 día:</strong> desde mañana el registro electrónico de la jornada es obligatorio.";
+    else el.innerHTML = "<strong>Ya es obligatorio:</strong> el registro electrónico de la jornada laboral rige desde el 1 de enero de 2027.";
+  })();
+
   /* ----- Botón flotante: aparece al bajar ----- */
   var fb = document.getElementById("float-buy");
+  var fw = document.getElementById("float-wa");
   function floatCheck() {
     var show = window.scrollY > 640;
     fb.classList.toggle("show", show);
     fb.setAttribute("aria-hidden", show ? "false" : "true");
     fb.tabIndex = show ? 0 : -1;
+    fw.classList.toggle("show", show);
+    fw.setAttribute("aria-hidden", show ? "false" : "true");
+    fw.tabIndex = show ? 0 : -1;
   }
   window.addEventListener("scroll", floatCheck, { passive: true });
   floatCheck();
