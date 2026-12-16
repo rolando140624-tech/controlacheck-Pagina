@@ -61,7 +61,7 @@ p { margin: 0; }
 .btn-lg { min-height: 56px; padding: 0 28px; font-size: 17px; }
 .btn svg { width: 20px; height: 20px; flex: none; }
 
-/* ---------- Barra 2027 ---------- */
+/* ---------- Barra superior ---------- */
 .law-bar { background: var(--navy); color: #fff; font-size: 14px; line-height: 1.4; }
 .law-bar .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 12px; padding-top: 9px; padding-bottom: 9px; text-align: center; }
 .law-bar strong { color: var(--accent); }
@@ -323,11 +323,11 @@ dialog.info::backdrop { background: rgb(11 31 51 / .55); }
 </head>
 <body>
 
-<!-- ==================== Barra 2027 ==================== -->
+<!-- ==================== Barra jornada 46 ==================== -->
 <div class="law-bar" role="note">
   <div class="wrap">
-    <span id="law-text"><strong>Faltan <span id="law-days">25</span> días:</strong> desde el 1 de enero de 2027 el registro electrónico de la jornada es obligatorio.</span>
-    <a href="https://app.controlacheck-rl.com/registro">Cumple desde hoy: pruébalo 7 días gratis →</a>
+    <span><strong>Desde el 1 de enero:</strong> la jornada baja a 46 horas. Controla las horas extra de tu equipo.</span>
+    <a href="https://app.controlacheck-rl.com/registro">Pruébalo 7 días gratis →</a>
   </div>
 </div>
 
@@ -631,7 +631,7 @@ dialog.info::backdrop { background: rgb(11 31 51 / .55); }
       <h2 id="t-faq">Resolvemos tus dudas</h2>
     </div>
     <div class="faq">
-      <details><summary>¿Me sirve para el registro electrónico de jornada de 2027?</summary><p>Sí. Cada entrada y salida queda registrada electrónicamente con la hora del servidor, la sucursal y una bitácora de cualquier corrección, y descargas el registro de cada persona en Excel o PDF cuando te lo pidan. Las reglas finales las publicará la STPS; si cambian los requisitos, actualizamos la plataforma.</p></details>
+      <details><summary>¿Me sirve para el registro electrónico de jornada?</summary><p>Sí, y te sirve desde hoy para controlar a tu equipo. La STPS fijó cuándo es obligatorio según el tamaño de la empresa: desde el 1 de mayo de 2027 para las de 251 trabajadores o más, desde el 1 de enero de 2029 para las de 51 a 250 y desde el 1 de enero de 2030 para las de 11 a 50. Las de 1 a 10 trabajadores están exentas, pero pueden usarlo de forma voluntaria. Controlacheck registra la fecha y hora de cada entrada y salida con la hora del servidor, identifica a cada persona, calcula horas ordinarias, extra e incidencias, guarda una bitácora de cada corrección y exporta el registro en JSON, CSV y PDF.</p></details>
       <details><summary>¿Hay un mínimo de empleados?</summary><p>No. Pagas $14 MXN al mes por cada empleado activo, más IVA, aunque tengas solo 1. Antes de pagar lo pruebas 7 días gratis con todas las funciones de Asistencia, y si das de baja a alguien dejas de pagar por esa persona.</p></details>
       <details><summary>¿El módulo de Nómina timbra los recibos?</summary><p>No. Calcula la nómina completa (ISR, IMSS, INFONAVIT, neto y costo patronal) con reportes y finiquitos; el timbrado del CFDI y el pago a bancos se hacen con el sistema y el banco de tu empresa.</p></details>
       <details><summary>¿Necesito comprar un reloj checador?</summary><p>No. Tus empleados usan su propio celular y tú imprimes el QR de cada sucursal en una hoja.</p></details>
@@ -793,17 +793,6 @@ dialog.info::backdrop { background: rgb(11 31 51 / .55); }
   document.getElementById("mod-nom").addEventListener("change", calc);
   document.getElementById("mod-tal").addEventListener("change", calc);
   calc();
-
-  /* ----- Barra 2027: días que faltan (hora de la Ciudad de México) ----- */
-  (function () {
-    var hoy = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Mexico_City" }));
-    hoy.setHours(0, 0, 0, 0);
-    var dias = Math.round((new Date(2027, 0, 1) - hoy) / 86400000);
-    var el = document.getElementById("law-text");
-    if (dias > 1) document.getElementById("law-days").textContent = String(dias);
-    else if (dias === 1) el.innerHTML = "<strong>Falta 1 día:</strong> desde mañana el registro electrónico de la jornada es obligatorio.";
-    else el.innerHTML = "<strong>Ya es obligatorio:</strong> el registro electrónico de la jornada laboral rige desde el 1 de enero de 2027.";
-  })();
 
   /* ----- Botón flotante: aparece al bajar ----- */
   var fb = document.getElementById("float-buy");
