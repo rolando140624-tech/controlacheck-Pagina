@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Controlacheck-RL · Asistencia, nómina y talento para pymes | RL Smart Solutions</title>
-<meta name="description" content="Sin mínimo de empleados: $14 MXN por empleado al mes desde 1 empleado, sin costo de implementación y con 7 días de prueba gratis. Controla la asistencia desde el celular, calcula tu nómina y gestiona el talento de tu equipo en una sola plataforma. Para pymes, pequeños negocios y emprendedores en México. Consultoría en estrategia financiera de RL Smart Solutions.">
-<meta property="og:title" content="Controlacheck-RL · Asistencia, nómina y talento para tu negocio">
-<meta property="og:description" content="Sin mínimo de empleados: $14 MXN por empleado al mes, aunque tengas solo 1. Checador desde el celular, nómina y gestión del talento en una sola plataforma. Para pymes, pequeños negocios y emprendedores.">
+<title>Controlacheck-RL · Sabe quién llegó, a qué hora y cuánto te cuesta | Reloj checador desde $14</title>
+<meta name="description" content="Deja de pagar retardos, faltas y horas extra que nadie autorizó. Reloj checador desde el celular con QR y huella: $14 MXN por empleado al mes, sin mínimo de empleados, sin costo de implementación y con 7 días de prueba gratis. Nómina y Talento opcionales. Para pymes y negocios en México.">
+<meta property="og:title" content="Controlacheck-RL · Sabe quién llegó, a qué hora y cuánto te cuesta">
+<meta property="og:description" content="Reloj checador desde el celular: deja de pagar retardos y horas extra que nadie autorizó. $14 MXN por empleado al mes, sin mínimo. Prueba 7 días gratis.">
 <meta property="og:image" content="https://www.controlacheck-rl.com/portada-compartir.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -299,6 +299,9 @@ dialog.info::backdrop { background: rgb(11 31 51 / .55); }
 .free-plan .btn { white-space: nowrap; }
 .mod-table tr.free th, .mod-table tr.free td { background: var(--primary-soft); }
 @media (max-width: 900px) { .free-plan { grid-template-columns: 1fr; gap: 16px; padding: 22px 20px; } .free-plan .btn { white-space: normal; } }
+.law-table{min-width:0;width:100%}
+.law-table th,.law-table td{white-space:normal}
+.law-ctas .btn{white-space:normal;text-align:center;line-height:1.25}
 </style>
 <!-- Meta Pixel: escribe el ID entre las comillas para activarlo; vacío no carga nada -->
 <script>
@@ -326,7 +329,7 @@ dialog.info::backdrop { background: rgb(11 31 51 / .55); }
 <!-- ==================== Barra jornada 46 ==================== -->
 <div class="law-bar" role="note">
   <div class="wrap">
-    <span><strong>Desde el 1 de enero:</strong> la jornada baja a 46 horas. Controla las horas extra de tu equipo.</span>
+    <span><strong>¿Ya ajustaste tus horarios a 46 horas?</strong> Desde el 1 de enero baja la jornada. Controlacheck calcula las horas extra solo.</span>
     <a href="https://app.controlacheck-rl.com/registro">Pruébalo 7 días gratis →</a>
   </div>
 </div>
@@ -377,9 +380,9 @@ dialog.info::backdrop { background: rgb(11 31 51 / .55); }
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow">Asistencia · Nómina · Talento</span>
-      <h1>Tu equipo checa con su celular. <span class="h1-accent">Tu nómina y tu talento, en el mismo lugar.</span></h1>
-      <p class="lead">Sin relojes caros ni libretas. Controla la asistencia desde el celular, calcula la nómina con esos mismos datos y gestiona el crecimiento de tu equipo. Para pymes, pequeños negocios y emprendedores.</p>
+      <span class="eyebrow">Reloj checador desde el celular</span>
+      <h1>Sabe quién llegó, a qué hora <span class="h1-accent">y cuánto te cuesta.</span></h1>
+      <p class="lead">Tu equipo checa con su celular y tú ves retardos, faltas y horas extra en tiempo real. Deja de pagar horas que nadie trabajó, sin relojes caros ni libretas. Cuando lo necesites, suma Nómina y Talento en la misma plataforma.</p>
       <div class="price-box" aria-label="Precio">
         <span class="big">$14 <small>MXN por empleado al mes</small></span>
         <span class="tag">Sin costo de implementación</span>
@@ -428,7 +431,37 @@ dialog.info::backdrop { background: rgb(11 31 51 / .55); }
     <div class="grid cols-3">
       <article class="card pain"><h3>La libreta o el Excel nadie los revisa</h3><p>Se firman horas de memoria y al final del mes nadie sabe quién llegó tarde.</p></article>
       <article class="card pain"><h3>Horas extra que nadie autorizó</h3><p>Se pagan tiempos que no se trabajaron o que no se aprobaron, y nadie lo nota a tiempo.</p></article>
+      <article class="card pain"><h3>Retardos y faltas que pagas completos</h3><p>Llegan 15 minutos tarde todos los días y a fin de mes pagas la jornada entera, sin una prueba para hablarlo.</p></article>
       <article class="card pain"><h3>El cierre de nómina, a mano</h3><p>Cada quincena se capturan retardos, faltas e incidencias uno por uno.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Calculadora de pérdida ==================== -->
+<section class="section alt" id="cuanto-pierdes" aria-labelledby="t-pierdes">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Haz la cuenta</p>
+      <h2 id="t-pierdes">¿Cuánto te cuestan los retardos?</h2>
+      <p class="section-sub">Mueve los valores según tu negocio. Es una estimación: el número real lo ves en tu reporte desde la primera semana.</p>
+    </div>
+    <div class="grid cols-2">
+      <article class="price-card" aria-label="Datos de tu negocio">
+        <label class="calc-label" for="loss-emp">Empleados <output id="loss-emp-out" class="tabular" for="loss-emp">10</output></label>
+        <input id="loss-emp" type="range" min="1" max="150" step="1" value="10">
+        <label class="calc-label" for="loss-sal">Salario diario promedio <output id="loss-sal-out" class="tabular" for="loss-sal">$350</output></label>
+        <input id="loss-sal" type="range" min="280" max="1500" step="10" value="350">
+        <label class="calc-label" for="loss-min">Minutos de retardo al día por persona <output id="loss-min-out" class="tabular" for="loss-min">10</output></label>
+        <input id="loss-min" type="range" min="0" max="60" step="5" value="10">
+      </article>
+      <article class="price-card main" aria-live="polite" aria-label="Resultado">
+        <p class="label">Tu estimación al mes</p>
+        <p class="price tabular" data-loss="money">$0</p>
+        <p>en tiempo pagado y no trabajado (<span data-loss="hours">0</span> horas al mes).</p>
+        <p>Controlacheck para tu equipo: <strong class="tabular" data-loss="cost">$0</strong> al mes + IVA.</p>
+        <p class="tax">Estimación con 24 días laborales al mes y jornada de 8 horas. No incluye faltas ni horas extra no autorizadas.</p>
+        <a class="btn btn-primary btn-lg" href="https://app.controlacheck-rl.com/registro">Mídelo gratis 7 días</a>
+      </article>
     </div>
   </div>
 </section>
@@ -459,7 +492,7 @@ dialog.info::backdrop { background: rgb(11 31 51 / .55); }
       <li class="card"><span class="step-n">1</span><h3>Imprime el QR de tu sucursal</h3><p>Cada sucursal tiene su propio código. Lo pegas en la entrada.</p></li>
       <li class="card"><span class="step-n">2</span><h3>Tus empleados checan con su celular</h3><p>Escanean el QR y confirman con su huella o Face ID.</p></li>
       <li class="card"><span class="step-n">3</span><h3>Tú lo ves en tiempo real</h3><p>Presentes, retardos, faltas y horas extra, desde tu celular o computadora.</p></li>
-      <li class="card"><span class="step-n">4</span><h3>Descargas el reporte para nómina</h3><p>Diario o mensual, en Excel, PDF, CSV o TXT.</p></li>
+      <li class="card"><span class="step-n">4</span><h3>Descargas el reporte para nómina</h3><p>Diario o mensual, en Excel, PDF, CSV, JSON o TXT.</p></li>
     </ol>
   </div>
 </section>
@@ -479,7 +512,7 @@ dialog.info::backdrop { background: rgb(11 31 51 / .55); }
       <article class="card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><h3>Home office</h3><p>Autoriza a quien trabaja desde casa: checa sin QR y queda marcado como home office.</p></article>
       <article class="card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.3 2.4 2.1 4.2 4.5 4.5l1-1.2 1.8.8c-.3 1.2-1.3 1.9-2.5 1.7A6 6 0 0 1 8.4 10.2c-.2-1.2.5-2.2 1.7-2.5l.8 1.8z"/></svg></span><h3>Avisos por WhatsApp</h3><p>Avisa al empleado de un retardo o falta con el mensaje ya escrito.</p></article>
       <article class="card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span><h3>Incidencias</h3><p>Permisos, vacaciones, incapacidades y salidas olvidadas, con aprobación.</p></article>
-      <article class="card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h3>Reportes para nómina</h3><p>Diario y mensual en Excel, PDF, CSV o TXT.</p></article>
+      <article class="card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h3>Reportes para nómina</h3><p>Diario y mensual en Excel, PDF, CSV, JSON o TXT, con folio de autenticidad en cada descarga.</p></article>
       <article class="card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><h3>Funciona en cualquier celular</h3><p>Se instala como app en Android y iPhone. Sin equipo adicional.</p></article>
     </div>
   </div>
@@ -529,6 +562,35 @@ dialog.info::backdrop { background: rgb(11 31 51 / .55); }
       <article class="card"><h3>Emprendedores</h3><p>Tu primer equipo con orden desde el inicio, pagando solo por los empleados que tienes.</p></article>
       <article class="card"><h3>Pymes</h3><p>Horarios, turnos, incidencias y reportes para la nómina, sin capturar a mano.</p></article>
       <article class="card"><h3>Empresas con sucursales</h3><p>Un QR por sucursal y un solo panel para ver a todo tu personal.</p></article>
+    </div>
+    <div class="grid" style="margin-top:16px">
+      <article class="card featured"><h3>Empresas grandes</h3><p>Registro electrónico de jornada para la STPS: exporta en JSON, CSV y PDF con razón social, RFC, CURP y puesto, folio y huella de autenticidad, y checadas que no se pueden alterar sin dejar rastro.</p><a href="#ley">¿Cuándo me toca? →</a></article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ¿Me obliga la ley? ==================== -->
+<section class="section" id="ley" aria-labelledby="t-ley">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Registro electrónico de jornada</p>
+      <h2 id="t-ley">¿Me obliga la ley?</h2>
+      <p class="section-sub">Depende del tamaño de tu empresa. Aunque no te toque todavía, el registro te sirve desde hoy para pagar lo justo y como respaldo si hay una diferencia con un trabajador.</p>
+    </div>
+    <div class="mod-table-wrap"><table class="mod-table law-table">
+      <caption>Calendario de la STPS</caption>
+      <thead><tr><th scope="col">Tamaño de tu empresa</th><th scope="col">Registro electrónico obligatorio</th></tr></thead>
+      <tbody>
+        <tr class="hl"><th scope="row">251 trabajadores o más</th><td><strong>1 de mayo de 2027</strong></td></tr>
+        <tr><th scope="row">51 a 250</th><td>1 de enero de 2029</td></tr>
+        <tr><th scope="row">11 a 50</th><td>1 de enero de 2030</td></tr>
+        <tr class="free"><th scope="row">1 a 10</th><td>Exentas (pueden usarlo voluntariamente)</td></tr>
+      </tbody>
+    </table></div>
+    <p class="fine" style="margin-top:12px">Estar exento del registro electrónico no quita los límites de jornada, los descansos ni el pago de tiempo extra. La jornada de 46 horas aplica a todas las empresas desde el 1 de enero de 2027.</p>
+    <div class="hero-ctas law-ctas">
+      <a class="btn btn-wa btn-lg" href="https://wa.me/528997490292?text=Hola%2C%20tengo%20m%C3%A1s%20de%20250%20empleados%20y%20me%20interesa%20el%20Paquete%20Cumplimiento%20STPS." target="_blank" rel="noopener">¿251 o más? Pide el Paquete Cumplimiento STPS</a>
+      <a class="btn btn-secondary btn-lg" href="https://app.controlacheck-rl.com/registro">Prueba 7 días gratis</a>
     </div>
   </div>
 </section>
@@ -631,7 +693,7 @@ dialog.info::backdrop { background: rgb(11 31 51 / .55); }
       <h2 id="t-faq">Resolvemos tus dudas</h2>
     </div>
     <div class="faq">
-      <details><summary>¿Me sirve para el registro electrónico de jornada?</summary><p>Sí, y te sirve desde hoy para controlar a tu equipo. La STPS fijó cuándo es obligatorio según el tamaño de la empresa: desde el 1 de mayo de 2027 para las de 251 trabajadores o más, desde el 1 de enero de 2029 para las de 51 a 250 y desde el 1 de enero de 2030 para las de 11 a 50. Las de 1 a 10 trabajadores están exentas, pero pueden usarlo de forma voluntaria. Controlacheck registra la fecha y hora de cada entrada y salida con la hora del servidor, identifica a cada persona, calcula horas ordinarias, extra e incidencias, guarda una bitácora de cada corrección y exporta el registro en JSON, CSV y PDF.</p></details>
+      <details><summary>¿Me sirve para el registro electrónico de jornada?</summary><p>Sí. Si tienes de 1 a 10 trabajadores no estás obligado, y si tienes de 11 a 250 te toca en 2029 o 2030; aun así te sirve desde hoy para pagar lo justo. La STPS fijó cuándo es obligatorio según el tamaño de la empresa: desde el 1 de mayo de 2027 para las de 251 trabajadores o más, desde el 1 de enero de 2029 para las de 51 a 250 y desde el 1 de enero de 2030 para las de 11 a 50. Las de 1 a 10 trabajadores están exentas, pero pueden usarlo de forma voluntaria. Controlacheck registra la fecha y hora de cada entrada y salida con la hora del servidor, identifica a cada persona, calcula horas ordinarias, extra e incidencias, guarda una bitácora de cada corrección y exporta el registro en JSON, CSV y PDF.</p></details>
       <details><summary>¿Hay un mínimo de empleados?</summary><p>No. Pagas $14 MXN al mes por cada empleado activo, más IVA, aunque tengas solo 1. Antes de pagar lo pruebas 7 días gratis con todas las funciones de Asistencia, y si das de baja a alguien dejas de pagar por esa persona.</p></details>
       <details><summary>¿El módulo de Nómina timbra los recibos?</summary><p>No. Calcula la nómina completa (ISR, IMSS, INFONAVIT, neto y costo patronal) con reportes y finiquitos; el timbrado del CFDI y el pago a bancos se hacen con el sistema y el banco de tu empresa.</p></details>
       <details><summary>¿Necesito comprar un reloj checador?</summary><p>No. Tus empleados usan su propio celular y tú imprimes el QR de cada sucursal en una hoja.</p></details>
@@ -889,6 +951,26 @@ dialog.info::backdrop { background: rgb(11 31 51 / .55); }
       })
       .then(function () { submit.disabled = false; submit.textContent = "Enviar y abrir WhatsApp"; });
   });
+})();
+</script>
+<script>
+(function(){
+  var e=document.getElementById('loss-emp'),s=document.getElementById('loss-sal'),m=document.getElementById('loss-min');
+  if(!e||!s||!m)return;
+  var f=new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN',maximumFractionDigits:0});
+  function q(k){return document.querySelector('[data-loss="'+k+'"]');}
+  function up(){
+    var n=+e.value,sal=+s.value,min=+m.value,days=24;
+    var hours=n*min*days/60, money=hours*(sal/8);
+    document.getElementById('loss-emp-out').textContent=n;
+    document.getElementById('loss-sal-out').textContent=f.format(sal);
+    document.getElementById('loss-min-out').textContent=min;
+    q('money').textContent=f.format(Math.round(money));
+    q('hours').textContent=Math.round(hours);
+    q('cost').textContent=f.format(n*14);
+  }
+  [e,s,m].forEach(function(x){x.addEventListener('input',up);});
+  up();
 })();
 </script>
 </body>
